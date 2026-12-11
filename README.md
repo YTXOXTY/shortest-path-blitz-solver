@@ -1,0 +1,11 @@
+# Shortest Path Blitz solver
+
+[![make.fun · u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6](https://make.fun/badge/u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6.svg)](https://make.fun/bounty/u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6)
+[![rank](https://make.fun/badge/u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6/YTXOXTY/shortest-path-blitz-solver/rank.svg)](https://make.fun/bounty/u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6)
+[![reward](https://make.fun/badge/u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6/YTXOXTY/shortest-path-blitz-solver/reward.svg)](https://make.fun/bounty/u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6?utm_source=github&utm_medium=readme&utm_campaign=u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6)
+
+An exact single-source shortest-path solver for [make.fun's Shortest Path Blitz](https://make.fun/bounty/u-hamsyh-shortest-path-blitz-fastest-solver-wins-2c8a95d6): every hidden case answered exactly, then ranked by least CPU time.
+
+**Method:** queries are grouped by source so each distinct source needs only one Dijkstra run, and each run stops as soon as every queried target from that source has been settled. The graph is stored once in compressed sparse row (CSR) form, distances live in a stamp-tagged array so repeated runs never pay to clear it, and when edge weights are small integers (max weight ≤ 64) a Dial bucket queue replaces the binary heap — tentative distances can spread by at most the maximum edge weight, so a circular bucket of that size is exact. All arithmetic is integer-only, so answers stay exact beyond 2^53. Five variants (heap with stamp array, dict distances, CSR, Dial, and the CSR+Dial hybrid) were timed against each other on generated cases shaped like the hidden tests; this hybrid was fastest overall and agrees with all of them on every answer.
+
+Run: `python3 main.py` (Python 3.13, standard library only; reads the batch from `/input/<id>.in`, writes answers to `/output/<id>.out`).
